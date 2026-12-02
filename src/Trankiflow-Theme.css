@@ -1,0 +1,274 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+@import "tailwindcss";
+
+/* Helpers tipográficos de Ancla */
+.font-ui { /* base general de la app: botones, etiquetas, datos y textos limpios */
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.font-editorial { /* frases destacadas o títulos con aire editorial */
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-amano { /* encabezados de Agenda, Proyectos e ideas, Personal y Hábitos */
+  font-family: 'Caveat', cursive, sans-serif;
+}
+
+.font-nota { /* notas, ideas al vuelo y frases cálidas estilo cuaderno */
+  font-family: 'Patrick Hand', cursive, sans-serif;
+}
+.font-texto-home {
+  font-family: 'Play-fair', serif;
+}
+.font-marca {
+  font-family: 'Fredoka One', sans-serif;
+}
+/* Modo oscuro con clase .dark en <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================
+   TRANKIFLOW - PALETA DEFINITIVA CERRADA CON MIRTA
+   Celeste #4ABDAC = TRANKI
+   Lima #A5F861 = FLOW
+   Sunshine #F7B733 = solo acentos chiquitos
+   Bordo #A93A44 / #D97A7A = solo borrar / advertencia
+   Vermillion #FC4A1A ELIMINADO - no va en ningun tema
+   ============================================================ */
+
+@theme inline {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  --color-primary: var(--bs-primary);
+  --color-success: var(--bs-success);
+  --color-danger: var(--bs-danger);
+  --color-warning: var(--bs-warning);
+  --color-info: var(--bs-info);
+
+  --color-body-bg: var(--bs-body-bg);
+  --color-body-text: var(--bs-body-color);
+  --color-border-base: var(--bs-border-color);
+  --color-card: var(--bs-card-bg);
+  --color-card-cap: var(--bs-card-cap-bg);
+  --background-image-gradient: var(--bs-gradient-1);
+}
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+}
+
+:root {
+  /* Marca - NO se tocan */
+  --bs-primary: #4ABDAC;
+  --bs-primary-rgb: 74, 189, 172;
+  --bs-success: #A5F861;
+  --bs-warning: #F7B733;
+  --bs-danger: #A93A44;
+  --bs-info: #448f7f;
+
+  /* Texto sobre colores de marca */
+  --tf-on-primary: #000000;
+  --tf-on-success: #000000;
+  --tf-on-warning: #000000;
+  --tf-on-danger: #FFFFFF;
+  --tf-on-info: #FFFFFF;
+
+  /* TEMA CLARO - queda asi, no se toca */
+  --bs-body-bg: #F2FBF8;
+  --bs-body-color: #12211D;
+  --bs-border-color: #c4e4e1;
+  --bs-card-bg: #f0e8e8;
+  --bs-card-cap-bg: #cff7f7;
+  --bs-gradient-1: linear-gradient(135deg, #DDF5F0 0%, #EDFBD8 100%);
+
+  /* Suaves para headers de cards en claro */
+  --tf-soft-celeste: #c8f3ed;
+  --tf-soft-lima: #e1f1c7;
+  --tf-soft-yellow: #f3e5b4;
+  --tf-soft-bordo: #ebcacc;
+
+}
+
+/* TEMA OSCURO - DEFINITIVO */
+.dark {
+  /* Marca brillando sobre gris oscuro */
+  --bs-primary: #6FE3D0;
+  --bs-success: #6a9143;
+  --bs-warning: #F7B733;
+  --bs-danger: #D97A7A;
+  --bs-info: #46e6cb;
+
+   /* Texto sobre colores de marca */
+  --tf-on-primary: #000000;
+  --tf-on-success: #FFFFFF;
+  --tf-on-warning: #000000;
+  --tf-on-danger: #000000;
+  --tf-on-info: #000000;
+
+  /* Base familiar de Mirta + gris navy */
+  --bs-body-bg: #262626;
+  --bs-body-color: #F1F6FF;
+  --bs-border-color: #3F3F4A;
+  --bs-card-bg: #3e3e41;
+  --bs-card-cap-bg: #333336;
+  --bs-gradient-1: linear-gradient(135deg, #57595a 0%, #1a1a20 100%);
+
+  /* Suaves para headers de cards en oscuro */
+  --tf-soft-celeste: #476b7c;
+  --tf-soft-lima: #356835;
+  --tf-soft-yellow: #917826;
+  --tf-soft-bordo: #4d2f38;
+}
+
+body {
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ============================================================
+   REGLA DE CONTRASTE - no cambiar
+   Sobre celeste / lima / amarillo -> texto OSCURO #12211D
+   Solo sobre bordo -> texto blanco en claro, oscuro en oscuro
+   ============================================================ */
+
+/* Layout */
+.main-content {
+  margin-left: 60px;
+  padding: 0 15px;
+  min-height: 100vh;
+  transition: margin-left 0.3s ease;
+}
+
+/* Sidebar */
+.navigation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 60px;
+  height: 100%;
+  background-color: var(--bs-card-bg) !important;
+  color: var(--bs-body-color);
+  border-right: 1px solid var(--bs-border-color);
+  transition: width 0.3s ease;
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 1045;
+  display: flex;
+  flex-direction: column;
+  padding-top: 40px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.navigation::-webkit-scrollbar { display: none; }
+.navigation.active { width: 300px; }
+.sidebar-header {
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 75px;
+}
+.sidebar-nav { flex-grow: 1; overflow-y: auto; overflow-x: hidden; padding: 10px; }
+.sidebar-nav ul { list-style: none; padding: 0; margin: 0; width: 100%; }
+.sidebar-nav ul li { width: 100%; }
+.sidebar-nav ul li a {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 40px;
+  border-radius: 22px;
+  text-decoration: none;
+  color: var(--bs-body-color) !important;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.sidebar-nav ul li a:hover,
+.sidebar-nav ul li a.active {
+  background: var(--tf-soft-celeste) !important;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+.sidebar-nav ul li a .icon {
+  min-width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sidebar-nav ul li a .title {
+  padding: 0 10px;
+  white-space: nowrap;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.sidebar-footer { border-top: 1px solid var(--bs-border-color); }
+.sidebar-header, .sidebar-nav, .sidebar-footer { flex-shrink: 0; width: 100%; }
+
+/* Logo sticker - sin borde negro, borde blanco suave */
+.logo-sticker, .dark .logo-sticker {
+  font-family: 'Fredoka One', sans-serif;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  letter-spacing: -3px;
+  background: linear-gradient(90deg, #A5F861 0%, #4ABDAC 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0;
+  filter: drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff);
+  padding-left: 15px;
+}
+
+.logo-sticker-sombra { filter: drop-shadow(6px 6px 10px rgba(0, 0, 0, 0.4)); }
+
+.dark .logo-sticker-sombra { filter: drop-shadow(6px 6px 10px rgba(255, 255, 255, 0.4)); }
+
+/* Tabs */
+.tf-tabs-wrapper { border-top-left-radius: 1rem !important; border-top-right-radius: 1rem !important; }
+.tf-tabs-wrapper .nav-item { flex: 1; padding-right: 5px; }
+.tf-tabs-wrapper .nav-link {
+  border: none !important;
+  border-top-left-radius: 1rem !important;
+  border-top-right-radius: 1rem !important;
+  padding: 15px !important;
+  font-weight: 500;
+  font-size: 0.88rem;
+  color: var(--bs-body-color) !important;
+  background: var(--bs-card-bg) !important;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.tf-tabs-wrapper .nav-link:hover,
+.tf-tabs-wrapper .nav-link.active {
+  background: var(--bs-primary) !important;
+  color: #12211D !important;
+  box-shadow: 0 4px 12px rgba(45,156,143,0.25);
+  font-weight: 600;
+}
+
+/* Cards helpers - fondo suave por tono */
+.tf-card-celeste { background: var(--tf-soft-celeste); }
+.tf-card-lima { background: var(--tf-soft-lima); }
+.tf-card-yellow { background: var(--tf-soft-yellow); }
+.tf-card-bordo { background: var(--tf-soft-bordo); }
+
+@media (max-width: 768px) {
+  .navigation { left: -60px; transition: left 0.3s ease, width 0.3s ease; }
+  .navigation.active { left: 0px; width: 300px; }
+  .main-content { margin-left: 0; padding: 5px; }
+  .logo-sticker, .dark .logo-sticker {
+    font-size: 5vw;
+    letter-spacing: -1px;
+    padding-left: 5px !important;
+  }
+  .dark .logo-sticker-sombra { filter: drop-shadow(2px 2px 7px rgba(255, 234, 236, 0.4)); }
+}
+@media (min-width: 769px) {
+  .nav-crud-bottom { left: 60px !important; }
+}
